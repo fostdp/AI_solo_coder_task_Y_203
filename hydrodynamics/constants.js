@@ -1,0 +1,88 @@
+const SEA_WATER = {
+  DENSITY: 1025,
+  DYNAMIC_VISCOSITY: 0.00108,
+  KINEMATIC_VISCOSITY: 1.0537e-6,
+  VAPOR_PRESSURE: 2339,
+  SOUND_SPEED: 1500
+};
+
+const ATMOSPHERE = {
+  PRESSURE: 101325,
+  GRAVITY: 9.81
+};
+
+const TURBINE = {
+  RADIUS: 5,
+  HUB_RADIUS: 1.0,
+  NUM_BLADES: 3,
+  CHORD: 0.4,
+  NACELLE_DIAMETER: 2.5,
+  TOWER_DIAMETER: 3.0,
+  MAX_DEPTH: 30,
+  MIN_DEPTH: 10
+};
+
+const AIRFOIL = {
+  NACA_63_4xx: {
+    CL_ALPHA: 6.28,
+    CL_MAX: 1.2,
+    CL0: 0.0,
+    CD0: 0.008,
+    CD_MIN: 0.007,
+    ALPHA_STALL: 16,
+    NAME: 'NACA 63-415'
+  }
+};
+
+const FLOW = {
+  MIN_VELOCITY: 0.5,
+  MAX_VELOCITY: 5.0,
+  DEFAULT_VELOCITY: 2.0,
+  MIN_TURBULENCE: 0.01,
+  MAX_TURBULENCE: 0.5,
+  DEFAULT_TURBULENCE: 0.1,
+  MIN_PITCH_ANGLE: -10,
+  MAX_PITCH_ANGLE: 30,
+  DEFAULT_PITCH_ANGLE: 5,
+  DEFAULT_TIP_SPEED_RATIO: 6
+};
+
+const CAVITATION = {
+  CRITICAL_SIGMA: 3.0,
+  MARGIN_SIGMA: 0.5,
+  INCEPTION_FACTOR: 1.2,
+  DESCRIPTIONS: [
+    { level: 0, name: '无空化', color: 'green' },
+    { level: 1, name: '轻微空化风险', color: 'yellow' },
+    { level: 2, name: '中空化', color: 'orange' },
+    { level: 3, name: '严重空化', color: 'red' }
+  ]
+};
+
+const SPECTRUM = {
+  DEFAULT_NUM_POINTS: 64,
+  DEFAULT_SAMPLE_RATE: 10,
+  FREQUENCY_RESOLUTION: 0.1,
+  PEAK_THRESHOLD: 0.1
+};
+
+const MATERIAL = {
+  STEEL: {
+    YOUNGS_MODULUS: 210e9,
+    POISSON_RATIO: 0.3,
+    DENSITY: 7850,
+    YIELD_STRENGTH: 350e6,
+    FATIGUE_COEFFICIENT: 1.0
+  }
+};
+
+module.exports = {
+  SEA_WATER,
+  ATMOSPHERE,
+  TURBINE,
+  AIRFOIL,
+  FLOW,
+  CAVITATION,
+  SPECTRUM,
+  MATERIAL
+};

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>潮流能水轮机水动力模拟</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>潮流能水轮机水动力模拟系统</h1>
+      <p class="subtitle">统一水动力框架 | 叶素动量 · 湍流统计 · 空化分析 · 功率谱 · 疲劳寿命</p>
+    </header>
+
+    <div class="main-content">
+      <div class="canvas-area">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <h3>流场与水轮机动画</h3>
+            <div class="legend">
+              <span class="legend-item"><span class="dot flow"></span>来流</span>
+              <span class="legend-item"><span class="dot wake"></span>尾流</span>
+              <span class="legend-item"><span class="dot turb"></span>湍流</span>
+              <span class="legend-item"><span class="dot cav"></span>空化</span>
+            </div>
+          </div>
+          <canvas id="flowCanvas" width="860" height="420"></canvas>
+          <div class="cavitation-badge" id="cavBadge">空化: 检测中</div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-panel">
+            <h3>实时功率曲线</h3>
+            <canvas id="powerCanvas" width="420" height="200"></canvas>
+          </div>
+          <div class="chart-panel">
+            <h3>功率谱密度</h3>
+            <canvas id="spectrumCanvas" width="420" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h3>流场参数</h3>
+          <div class="control-row">
+            <label>流速 (m/s)</label>
+            <input type="range" id="velocity" min="0.5" max="5" step="0.1" value="2">
+            <span class="val" id="vVal">2.0</span>
+          </div>
+          <div class="control-row">
+            <label>湍流强度 (%)</label>
+            <input type="range" id="turbulence" min="1" max="50" step="1" value="10">
+            <span class="val" id="tiVal">10%</span>
+          </div>
+          <div class="control-row">
+            <label>桨距角 (°)</label>
+            <input type="range" id="pitch" min="-10" max="30" step="1" value="5">
+            <span class="val" id="pVal">5</span>
+          </div>
+          <div class="btn-group">
+            <button id="startBtn" class="btn primary">开始</button>
+            <button id="pauseBtn" class="btn secondary">暂停</button>
+            <button id="snapBtn" class="btn info">快照</button>
+            <button id="clearBtn" class="btn danger">清空</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>实时数据</h3>
+          <div class="data-grid">
+            <div class="data-cell"><span class="lbl">功率</span><span class="num" id="dPower">0.00</span><span class="unit">kW</span></div>
+            <div class="data-cell"><span class="lbl">推力</span><span class="num" id="dThrust">0.00</span><span class="unit">kN</span></div>
+            <div class="data-cell"><span class="lbl">转速</span><span class="num" id="dRPM">0.0</span><span class="unit">RPM</span></div>
+            <div class="data-cell"><span class="lbl">叶尖速比</span><span class="num" id="dTSR">0.00</span><span class="unit">-</span></div>
+            <div class="data-cell wide"><span class="lbl">空化数 σ</span><span class="num" id="dSigma">0.00</span><span class="status" id="dCavRisk">-</span></div>
+            <div class="data-cell wide"><span class="lbl">主频</span><span class="num" id="dFreq">0.000</span><span class="unit">Hz</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>湍流统计</h3>
+          <div class="stat-list" id="turbStats">
+            <div class="stat-row"><span>湍流等级</span><span>-</span></div>
+            <div class="stat-row"><span>阵风因子</span><span>-</span></div>
+            <div class="stat-row"><span>偏度 / 峰度</span><span>-</span></div>
+            <div class="stat-row"><span>积分尺度</span><span>-</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>疲劳寿命预测</h3>
+          <div class="stat-list" id="fatigueStats">
+            <div class="stat-row"><span>预测寿命</span><span>-</span></div>
+            <div class="stat-row"><span>使用因子</span><span>-</span></div>
+            <div class="stat-row"><span>风险等级</span><span>-</span></div>
+            <div class="stat-row"><span>建议检修</span><span>-</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>历史快照</h3>
+          <div class="history-scroll" id="historyList">
+            <p class="empty">暂无数据</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2024 潮流能水轮机模拟系统 | BEMT | 湍流统计分析 | 空化评估 | 功率谱 | 疲劳寿命预测</p>
+    </footer>
+  </div>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
